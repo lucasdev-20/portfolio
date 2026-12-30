@@ -161,7 +161,7 @@ a {
     right: 4.2%;
     display: flex;
     justify-content: space-between;
-    color: #aaa99f;
+    color: #D9A441;
     font: 10px "DM Mono", monospace;
     letter-spacing: 2px
 }
@@ -175,11 +175,12 @@ a {
     font: 900 clamp(105px, 20vw, 310px)/.85 "Barlow Condensed", sans-serif;
     letter-spacing: -.055em;
     text-align: center;
-    color: #dedbd1;
+    color: #741a1a;
     white-space: nowrap;
     mix-blend-mode: screen;
     opacity: .94
 }
+#h2{color :#d9a441}
 
 .portrait-wrap {
     position: absolute;
@@ -234,6 +235,44 @@ a {
     background: radial-gradient(ellipse, rgba(0, 0, 0, .2), transparent 65%);
     z-index: 0
 }
+.portrait-wrap {
+    position: absolute;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.portrait-wrap .portrait {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    
+}
+
+.portrait-wrap .portrait:first-child {
+    filter: grayscale(100%) contrast(1.12) brightness(.78);
+}
+
+.portrait-wrap .portrait-color {
+    z-index: 3;
+    filter: none;
+
+    pointer-events: none;
+
+    mask-image: radial-gradient(
+        circle at 50% 50%,
+        transparent 0,
+        transparent 100%
+    );
+
+    -webkit-mask-image: radial-gradient(
+        circle at 50% 50%,
+        transparent 0,
+        transparent 100%
+    );
+}
 
 .role-mark {
     position: absolute;
@@ -259,7 +298,7 @@ a {
     z-index: 5;
     right: 8.5%;
     bottom: 17%;
-    width: 330px
+    width: 330px;
 }
 
 .eyebrow {
@@ -874,41 +913,4 @@ a {
     .contact footer {
         font-size: 8px
     }
-}
-.portrait-wrap {
-    position: absolute;
-    overflow: hidden;
-    isolation: isolate;
-}
-
-.portrait-wrap .portrait {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
-}
-
-.portrait-wrap .portrait:first-child {
-    filter: grayscale(100%) contrast(1.12) brightness(.78);
-}
-
-.portrait-wrap .portrait-color {
-    z-index: 3;
-    filter: none;
-
-    pointer-events: none;
-
-    mask-image: radial-gradient(
-        circle at 50% 50%,
-        transparent 0,
-        transparent 100%
-    );
-
-    -webkit-mask-image: radial-gradient(
-        circle at 50% 50%,
-        transparent 0,
-        transparent 100%
-    );
 }
