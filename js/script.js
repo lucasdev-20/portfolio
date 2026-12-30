@@ -48,3 +48,64 @@ const sectionObserver = new IntersectionObserver((entries) => {
 }, { rootMargin: "-40% 0px -50% 0px" });
 
 sections.forEach((section) => sectionObserver.observe(section));
+const portraitWrap = document.querySelector(".portrait-wrap");
+const colorImage = document.querySelector(".portrait-color");
+
+let trail = [];
+let animationFrame;
+
+portraitWrap.addEventListener("pointermove", (event) => {
+    const rect = portraitWrap.getBoundingClientRect();
+
+    const x = ((event.clientX - rect.left) / rect.width) * 100;
+    const y = ((event.clientY - rect.top) / rect.height) * 100;
+
+    trail.push({
+        x,
+        y,
+        time: Date.now()
+    });
+
+    if (trail.length > 35) {
+        trail.shift();
+    }
+
+    if (!animationFrame) {
+        animateTrail();
+    }
+});
+
+function animateTrail() {
+    const now = Date.now();
+
+    trail = trail.filter(point => now - point.time < 900);
+
+    const gradients = trail.map(point => {
+        const age = now - point.time;
+        const opacity = Math.max(0, 1 - age / 900);
+
+        return `radial-gradient(
+            circle 65px at ${point.x}% ${point.y}%,
+            rgba(0,0,0,${opacity}) 0%,
+            rgba(0,0,0,${opacity}) 45%,
+            transparent 100%
+        )`;
+    });
+
+    const mask = gradients.length
+        ? gradients.join(", ")
+        : "radial-gradient(circle, transparent, transparent)";
+
+    colorImage.style.maskImage = mask;
+    colorImage.style.webkitMaskImage = mask;
+
+    if (trail.length > 0) {
+        animationFrame = requestAnimationFrame(animateTrail);
+    } else {
+        animationFrame = null;
+    }
+}
+
+portraitWrap.addEventListener("pointerleave", () => {
+    trail = [];
+});
