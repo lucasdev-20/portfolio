@@ -28,17 +28,7 @@ a {
     text-decoration: none
 }
 
-.grain {
-    position: fixed;
-    inset: -50%;
-    width: 200%;
-    height: 200%;
-    pointer-events: none;
-    z-index: 20;
-    opacity: .095;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
-    animation: grain .22s steps(2) infinite
-}
+
 
 @keyframes grain {
     0% {
@@ -161,10 +151,12 @@ a {
     right: 4.2%;
     display: flex;
     justify-content: space-between;
-    color: #D9A441;
+    color:  #ffffff;
     font: 10px "DM Mono", monospace;
     letter-spacing: 2px
+    
 }
+
 
 .hero-word {
     position: absolute;
@@ -172,15 +164,27 @@ a {
     top: 15%;
     left: 2.2%;
     width: 95.6%;
+
     font: 900 clamp(105px, 20vw, 310px)/.85 "Barlow Condensed", sans-serif;
+
     letter-spacing: -.055em;
     text-align: center;
-    color: #741a1a;
+    color: #d3c936;
     white-space: nowrap;
+
     mix-blend-mode: screen;
-    opacity: .94
+    opacity: .94;
 }
-#h2{color :#d9a441}
+.hero-word::after {
+  z-index: 2; /* puxa o granulado pra cima dela */
+  pointer-events: none;
+}
+
+
+
+#h2{color :#0a00c8;
+     text-shadow : 1px 1px 0px rgba(255, 255, 255, 0.3);
+}
 
 .portrait-wrap {
     position: absolute;
@@ -217,7 +221,7 @@ a {
     text-align: center;
     border: 1px dashed rgba(255, 255, 255, .22);
     background: linear-gradient(145deg, rgba(0, 0, 0, .18), rgba(0, 0, 0, .62));
-    color: #bcb9ae;
+    color: #ffffff;
     font: 12px "DM Mono", monospace;
     letter-spacing: 2px
 }
@@ -225,7 +229,7 @@ a {
 .portrait-placeholder small {
     display: block;
     margin-top: 12px;
-    color: #77766e;
+    color: #ffffff;
     font-size: 10px
 }
 
@@ -282,7 +286,7 @@ a {
     font: 10px "DM Mono", monospace;
     letter-spacing: 3px;
     line-height: 1.8;
-    color: #c6c3b9
+    color: #ffffff
 }
 
 .role-line {
@@ -304,7 +308,7 @@ a {
 .eyebrow {
     font: 9px "DM Mono", monospace;
     letter-spacing: 2.5px;
-    color: #b5b1a5;
+    color: #0404be;
     margin-bottom: 18px
 }
 
@@ -355,7 +359,7 @@ a {
 .scribble {
     position: absolute;
     z-index: 4;
-    color: #d1cec4;
+    color: hsl(0, 0%, 100%);
     opacity: .75;
     pointer-events: none
 }
@@ -373,7 +377,7 @@ a {
     right: 9%;
     width: 190px;
     height: 18px;
-    border-bottom: 5px solid #c9c5b9;
+    border-bottom: 5px solid #fbfbfb;
     border-radius: 50%;
     transform: rotate(-5deg)
 }
@@ -406,7 +410,7 @@ a {
 .scroll-cue {
     font: 10px "DM Mono", monospace;
     letter-spacing: 2px;
-    color: #c6c3b9;
+    color: #fcfcfa;
     display: flex;
     align-items: center;
     gap: 16px
